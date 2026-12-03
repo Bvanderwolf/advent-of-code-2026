@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+.vs/
+.idea/
+*.user
+*.suo
+Inputs/*
+!Inputs/.gitkeep
+.env
+.env.*
+*.local.json
+.DS_Store
+Thumbs.db
