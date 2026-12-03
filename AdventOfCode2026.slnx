@@ -1,3 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Solution>
   <Project Path="AdventOfCode2026.csproj" />
+  <Project Path="Days/Day01/Day01.csproj" />
+  <Project Path="Days/Day01/Tests/Day01.Tests.csproj" />
 </Solution>

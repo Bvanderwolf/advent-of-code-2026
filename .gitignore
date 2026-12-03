@@ -6,6 +6,7 @@
 *.suo
 Inputs/*
 !Inputs/.gitkeep
+Days/Day*/Input.txt
 .env
 .env.*
 *.local.json
