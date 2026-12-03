@@ -11,3 +11,11 @@ Inputs/*
 *.local.json
 .DS_Store
 Thumbs.db
+
+# Lokale AI-hulp en agentinstellingen
+AGENTS.md
+CLAUDE.md
+/.github/copilot-instructions.md
+.agents/
+.claude/
+.codex/
