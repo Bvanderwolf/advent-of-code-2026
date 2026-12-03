@@ -45,16 +45,19 @@ internal sealed class DayMenu
     {
         while (true)
         {
-            Console.WriteLine($"\nDag {day:00}\n 1. Uitvoeren\n 2. Tests draaien\n B. Terug");
+            Console.WriteLine($"\nDag {day:00}\n 1. Part 1 uitvoeren\n 2. Part 2 uitvoeren\n 3. Tests draaien\n B. Terug");
             Console.Write("Kies een optie: ");
             switch (ReadChoice())
             {
                 case null or "b":
                     return;
                 case "1":
-                    RunDotnet("run", "--project", DayProject(day));
+                    RunDotnet("run", "--project", DayProject(day), "--", "1");
                     break;
                 case "2":
+                    RunDotnet("run", "--project", DayProject(day), "--", "2");
+                    break;
+                case "3":
                     var tests = Path.Combine(DayDirectory(day), "Tests", $"Day{day:00}.Tests.csproj");
                     if (File.Exists(tests))
                         RunDotnet("test", tests);
@@ -62,7 +65,7 @@ internal sealed class DayMenu
                         Console.WriteLine("Voor deze dag ontbreekt het testproject.");
                     break;
                 default:
-                    Console.WriteLine("Kies 1, 2 of B.");
+                    Console.WriteLine("Kies 1, 2, 3 of B.");
                     break;
             }
         }
@@ -111,13 +114,27 @@ internal sealed class DayMenu
 
             public static class {{name}}
             {
-                public static void Main()
+                public static void Main(string[] args)
                 {
+                    var part = args.Length == 0 ? "1" : args[0];
+                    if (args.Length > 1 || part is not ("1" or "2"))
+                    {
+                        Console.Error.WriteLine("Kies part 1 of 2.");
+                        Environment.ExitCode = 1;
+                        return;
+                    }
                     var input = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Input.txt"));
-                    Start(input);
+                    if (part == "1")
+                        Part1(input);
+                    else
+                        Part2(input);
                 }
 
-                public static void Start(string input)
+                public static void Part1(string input)
+                {
+                }
+
+                public static void Part2(string input)
                 {
                 }
             }
