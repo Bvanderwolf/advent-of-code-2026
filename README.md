@@ -1,24 +1,24 @@
 # Advent of Code 2026 — C#
 
-Mijn werkplek voor Advent of Code 2026. Ik schrijf de puzzeloplossingen en tests zelf.
+My workspace for Advent of Code 2026. I write the puzzle solutions and tests myself.
 
-AI is alleen gebruikt voor de projectinrichting. De puzzeloplossingen en inhoudelijke tests schrijf ik zelf.
+AI was used only for project setup. All puzzle solutions and puzzle-specific tests are my own work.
 
-## Starten
+## Getting started
 
-Gebruik een .NET 10 SDK die past bij `global.json` en start vanuit de projectmap:
+Use a .NET 10 SDK compatible with `global.json` and run the application from the project directory:
 
 ```sh
 dotnet run
 ```
 
-Het menu toont de aangemaakte dagen. Kies een dagnummer en daarna **Uitvoeren** of **Tests draaien**. Met **B** ga je terug en met **Q** sluit je het hoofdmenu af.
+The menu lists the days you have created. Select a day number, then choose **1** to run it or **2** to run its tests. Press **B** to go back or **Q** to exit from the main menu. The CLI menu is in Dutch.
 
-Kies **N** om een dag van **1 t/m 24** toe te voegen. Bestaande dagmappen worden niet overschreven. De nieuwe dag verschijnt meteen in het menu en wordt met zijn testproject aan de solution toegevoegd.
+Choose **N** to add a day from **1 through 24**. Existing day directories are never overwritten. The new day appears in the menu immediately, and both its application and test projects are added to the solution.
 
-## Indeling per dag
+## Day structure
 
-Bijvoorbeeld voor dag 1:
+For example, day 1 has the following structure:
 
 ```text
 Days/Day01/
@@ -30,21 +30,21 @@ Days/Day01/
     Day01.Tests.csproj
 ```
 
-`Day01.cs` bevat een lege publieke `Start(string input)`-functie. Het entrypoint `Main()` leest `Input.txt` volledig in en geeft de tekst onbewerkt door: spaties, lege regels en regeleinden blijven behouden. Vul je puzzelinput in `Days/Day01/Input.txt` in. Het bestand wordt bij het bouwen naar de uitvoermap gekopieerd, zodat ook rechtstreeks starten vanuit een andere werkmap werkt.
+`Day01.cs` contains an empty public `Start(string input)` method. The `Main()` entry point reads all of `Input.txt` and passes the text unchanged: spaces, blank lines, and line endings are preserved. Put your puzzle input in `Days/Day01/Input.txt`. The file is copied to the output directory during the build, so running the application directly from a different working directory also works.
 
-Iedere nieuwe dag krijgt een leeg `Input.txt` en een `Notes.md` voor je notities. Inputbestanden staan buiten versiebeheer; maak ze na een nieuwe checkout zelf opnieuw aan. Notities kunnen wel worden gecommit.
+Each new day gets an empty `Input.txt` and a `Notes.md` file for notes. Input files are excluded from version control; recreate them yourself after a fresh checkout. Notes can be committed.
 
-Begin met je eigen code in `Start(string input)`. Plaats zelf je xUnit-testbestanden in `Tests/`; het testproject verwijst al naar het dagproject en importeert `Xunit`. Vanuit tests kun je zelf een inputstring aan `Start` doorgeven.
+Start writing your own code in `Start(string input)`. Add your xUnit test files to `Tests/`; the test project already references the day project and imports `Xunit`. Tests can pass an input string directly to `Start`.
 
-Zonder eigen tests meldt de testrunner dat er geen tests zijn gevonden. Bij de eerste testuitvoering is internet nodig om de NuGet-pakketten op te halen.
+Until you add your own tests, the test runner reports that no tests were found. The first test run requires internet access to download the NuGet packages.
 
-Elke uitvoering vanuit het menu bouwt het gekozen project opnieuw indien nodig. Dagen zijn aparte projecten, zodat een compileerfout in een andere dag het menu en de gekozen dag niet blokkeert. De werkmap is altijd de repositoryroot; relatieve paden naar `Inputs/` blijven zo bruikbaar. Persoonlijke invoer in `Inputs/` staat buiten versiebeheer.
+Running a day from the menu rebuilds the selected project when needed. Each day is a separate project, so a compilation error in another day does not block the menu or the selected day. When launched through the menu, the working directory is always the repository root, keeping relative paths to `Inputs/` usable. Personal input files in `Inputs/` are excluded from version control as well.
 
-Je kunt een dag of zijn tests ook rechtstreeks starten:
+You can also run a day or its tests directly:
 
 ```sh
 dotnet run --project Days/Day01/Day01.csproj
 dotnet test Days/Day01/Tests/Day01.Tests.csproj
 ```
 
-`Cli/` bevat het menu en de projectinrichting; `AdventOfCode2026.slnx` opent alle aangemaakte projecten in je IDE.
+`Cli/` contains the menu and project setup code. Open `AdventOfCode2026.slnx` to load all created projects in your IDE.
